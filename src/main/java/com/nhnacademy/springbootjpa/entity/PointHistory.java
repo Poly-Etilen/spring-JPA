@@ -21,13 +21,9 @@ public class PointHistory {
     @Column(name = "point_history_id")
     private int id;
 
-    @Column(name = "user_id", length = 50)
-    @NotNull
-    private String userId;
-
     @NotNull
     @Column(name = "point_amount")
-    private int pointAmount;
+    private Integer pointAmount;
 
     @NotNull
     @Column(name = "history_type", length = 20)
@@ -38,6 +34,10 @@ public class PointHistory {
     private String description;
 
     @NotNull
-    @Column(name = "created_at")
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 }

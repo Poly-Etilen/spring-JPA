@@ -18,10 +18,8 @@ public class UserAddress {
     @Column(name = "address_id")
     private int id;
 
-    @Column(length = 50, name = "user_id", nullable = false)
-    private String userId;
-
     @Column(length = 20, nullable = false)
+    @NotNull
     private String zipcode;
 
     @NotNull
@@ -29,4 +27,8 @@ public class UserAddress {
 
     @Column(name = "detail_address")
     private String detailAddress;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }

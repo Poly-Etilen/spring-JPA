@@ -19,15 +19,18 @@ public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "order_id")
-    private Long orderId;
+    private Long id;
 
     @Column(name = "user_id", nullable = false)
+    @NotNull
     private String userId;
 
     @Column(name = "order_date", nullable = false)
+    @NotNull
     private LocalDateTime orderDate;
 
     @Column(name = "total_amount", nullable = false)
+    @NotNull
     private Integer totalAmount;
 
     @NotNull

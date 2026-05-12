@@ -18,15 +18,18 @@ public class OrderDetail {
     @Column(name = "order_detail_id")
     private Integer id;
 
-    @Column(name = "order_id", nullable = false)
-    private Integer orderId;
-
-    @Column(name = "product_id", nullable = false)
-    private Integer productId;
-
     @NotNull
     private Integer quantity;
 
     @Column(name = "unit_price", nullable = false)
+    @NotNull
     private Integer unitPrice;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_id")
+    private Product product;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id")
+    private Order order;
 }

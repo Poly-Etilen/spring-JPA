@@ -1,6 +1,7 @@
 package com.nhnacademy.springbootjpa.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,6 +18,7 @@ public class Category {
     @Column(name = "category_id")
     private Long id;
 
+    @NotNull
     @Column(name = "category_name", nullable = false, length = 50)
     private String name;
 }

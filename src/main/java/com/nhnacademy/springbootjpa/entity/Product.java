@@ -1,6 +1,7 @@
 package com.nhnacademy.springbootjpa.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -20,9 +21,11 @@ public class Product {
     private Integer id;
 
     @Column(name = "product_name", nullable = false, length = 100)
+    @NotNull
     private String productName;
 
     @Column(name = "product_price", nullable = false)
+    @NotNull
     private Integer productPrice;
 
     @Column(name = "product_desc")
@@ -35,8 +38,10 @@ public class Product {
     private String productImage;
 
     @Column(name = "product_stock", nullable = false)
+    @NotNull
     private Integer productStock;
 
     @Column(name = "created_at", nullable = false)
+    @NotNull
     private LocalDateTime createdAt;
 }
